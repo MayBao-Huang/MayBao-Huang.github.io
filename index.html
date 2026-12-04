@@ -13,122 +13,658 @@
     <link rel="stylesheet" href="assets/css/main.css" />
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
-:root{--pink:#f8dce2;--pink2:#f3bdca;--ink:#59444a;--cream:#fff9ed;--brown:#98745f;--deep:#755361}
-html{scroll-behavior:smooth}body{background:#fff8f5;color:var(--ink);font-family:'Noto Sans TC',sans-serif}
-#header-wrapper{background:linear-gradient(135deg,#f4cbd4,#f9e4df 58%,#fcebd9)!important;position:relative;overflow:hidden}
-#header-wrapper:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1.5px,transparent 1.5px);background-size:24px 24px;opacity:.45;pointer-events:none}
-#header{position:relative;z-index:1}#logo a{font-family:'Press Start 2P',monospace!important;font-size:13px!important;color:#805866!important;text-shadow:2px 2px #fff}
-#nav>ul>li>a{font-weight:700!important;color:#694e58!important}#nav>ul>li>a:hover{color:#b05f7b!important}
-#hero{padding:4.5em 0 5em!important;text-align:left!important}#hero .row{align-items:center;justify-content:center;gap:2em}
-#hero h2,#hero h3{color:#694e58!important;font-weight:900;letter-spacing:.04em}#hero p{color:#6c535a!important;font-size:1.05em}
-.pixel-window{background:rgba(255,250,245,.88);border:4px solid #9a7181;box-shadow:8px 8px 0 #d99cac;border-radius:8px;padding:2em;position:relative}
-.pixel-window:before{content:'♥ ♥ ♥  PLAYER 01';display:block;font:10px 'Press Start 2P',monospace;color:#bd7187;margin-bottom:1.8em;letter-spacing:1px}
-.pixel-avatar{width:min(100%,310px);margin:0 auto!important;image-rendering:pixelated;filter:drop-shadow(7px 7px 0 rgba(145,94,111,.18));border:4px solid #fff7ef;outline:3px solid #a77a8a}
-.pixel-tag{display:inline-block;background:#fff4e9;border:2px solid #b98695;padding:.55em .85em;margin:.25em;font-size:.8em;font-weight:700;color:#8d6071}
-.button,.actions .button{background:#a87589!important;color:white!important;border:0!important;box-shadow:4px 4px 0 #704f60!important;border-radius:4px!important;font-weight:700!important}
-.button:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #704f60!important}
-.wrapper{background:#fffaf7!important}.wrapper:nth-of-type(even){background:#fff0f2!important}
-header.major h3{font-weight:900!important;color:#805b6c!important}
-.feature .material-icons{color:#bb8295!important}
-.pixel-section{border:2px dashed #d9a8b6;padding:1.2em;border-radius:8px;background:#fffdf9}
-#footer-wrapper{background:#775b68!important;color:#fff!important}#footer-wrapper a{color:#fff!important}
-#quest-hub{background:#fff1f3;padding:2.2em 0;border-top:3px dashed #e3b2bf;border-bottom:3px dashed #e3b2bf}
-.quest-panel{background:#fffaf3;border:3px solid #a77a8a;box-shadow:6px 6px 0 #e3b4c1;padding:1.4em;border-radius:6px}
-.quest-title{font-family:'Press Start 2P',monospace;font-size:12px;color:#9b6478;line-height:1.8}
-.quest-list{display:flex;flex-wrap:wrap;gap:.7em;margin:1em 0}
-.quest-btn,.heart-btn{border:2px solid #b98695;background:#fff;color:#805b6c;padding:.7em 1em;border-radius:4px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 #d9a8b6}
-.quest-btn:hover,.heart-btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 #d9a8b6}
-.quest-btn.done{background:#f6dce4;color:#9b6478}
-#heart-count{font-family:'Press Start 2P',monospace;font-size:11px;color:#b15f7b}
-#game-toast{min-height:1.5em;color:#a15e78;font-weight:700;margin:.7em 0 0}
-.quest-progress{height:12px;background:#f1dce1;border:2px solid #c18a9b;border-radius:2px;overflow:hidden}
-#quest-progress-fill{height:100%;width:0;background:#c77f99;transition:width .3s}
-@media(max-width:736px){#hero{padding:2.5em 1em!important}#hero .row{gap:1.2em}.pixel-window{padding:1.3em}#hero .col-6{width:100%}.quest-list{display:grid}.quest-btn{width:100%}}
-
-
-/* Pastel pixel-game world inspired by the supplied reference; CSS artwork only */
-#header-wrapper{
-    position:relative;overflow:hidden;min-height:0!important;padding:1.4rem 1rem 0!important;
-    background:linear-gradient(180deg,#f7bdcb 0%,#ffdce4 56%,#f7c8d2 100%)!important;
-}
-#header{display:block!important;position:relative;z-index:5;padding-bottom:1rem!important}
-#logo a{font-family:'Press Start 2P',monospace!important;font-size:12px!important;color:#70464a!important}
-#nav>ul>li>a{font-family:'Noto Sans TC',sans-serif!important;color:#70464a!important;font-weight:900!important}
-#nav>ul>li>a:hover{color:#c45476!important}
-#hero.pixel-title-screen{
-    position:relative;isolation:isolate;overflow:hidden;width:100%!important;max-width:1000px!important;
-    min-height:610px;padding:1.2rem 1.2rem 7.4rem!important;margin:0 auto!important;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center!important;
-    background:linear-gradient(180deg,#f9c3d0 0%,#ffdfe5 70%,#f8c5d2 100%);
-    border:4px solid #684343;box-shadow:8px 8px 0 #d98da2;
-}
-.game-hud{position:absolute;top:1.4rem;left:1.5rem;right:1.5rem;z-index:3;display:flex;justify-content:space-between;gap:1rem}
-.hud-hearts,.hud-coins{display:flex;align-items:center;gap:.35rem;padding:.45rem .8rem;
-    border:3px solid #684343;background:#fff8e9;box-shadow:3px 3px 0 #d98da2;
-    color:#684343;font:clamp(10px,1.5vw,15px) 'Press Start 2P',monospace}
-.hud-hearts span{color:#ed6680;font-size:1.5em;text-shadow:2px 2px #684343}
-.coin{color:#f2ae48;font-size:1.4em;text-shadow:2px 2px #684343}
-.title-copy{position:relative;z-index:2;width:min(100%,650px);margin:3.5rem auto 0;padding:2rem 1.5rem;
-    background:rgba(255,248,235,.82);border:4px solid #684343;box-shadow:7px 7px 0 #df91a6}
-.title-kicker{font:9px/2 'Press Start 2P',monospace;color:#a45e70;letter-spacing:1px}
-.title-copy h2{font:clamp(24px,5vw,44px)/1.5 'Press Start 2P',monospace!important;
-    color:#70464a!important;text-shadow:3px 3px #f5b3c3;margin:.7rem 0!important}
-.title-copy h3{font:clamp(10px,1.8vw,14px)/2 'Press Start 2P',monospace!important;color:#a45e70!important}
-.title-copy p{font-size:1.05rem;line-height:2;color:#70464a;font-weight:700}
-.press-start-button{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;margin-top:1rem;
-    padding:1rem 1.4rem;background:#fff8e9;border:4px solid #684343;box-shadow:5px 5px 0 #d65f7c;
-    color:#684343!important;font:clamp(11px,2vw,17px) 'Press Start 2P',monospace;transition:transform .15s,box-shadow .15s}
-.press-start-button span,.press-start-button b{color:#ed6680}
-.press-start-button:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 #d65f7c}
-.pixel-ground{position:absolute;z-index:1;bottom:0;left:0;right:0;height:92px;
-    background:repeating-linear-gradient(90deg,#8bbd57 0 28px,#a5ce68 28px 56px);
-    border-top:12px solid #6b9e45;box-shadow:inset 0 12px 0 rgba(255,255,255,.18)}
-.pixel-ground:after{content:"";position:absolute;top:100%;left:0;right:0;height:42px;
-    background:repeating-linear-gradient(90deg,#bd825d 0 26px,#d69b70 26px 52px)}
-.pixel-flower{position:absolute;top:-42px;color:#fff8e9;text-shadow:2px 2px #e6a8b8;font-size:32px}
-.flower-a{left:8%}.flower-b{left:28%;top:-32px}.flower-c{right:17%}
-.pixel-bunny{position:absolute;right:7%;top:-52px;padding:.35rem .5rem;background:#fff8e9;
-    border:3px solid #684343;color:#684343;font-size:22px;box-shadow:3px 3px 0 #d98da2}
-.pixel-cloud{position:absolute;width:145px;height:48px;background:#fff8ed;opacity:.92;
-    border-top:8px solid #f3b2c6;border-bottom:8px solid #e7b2cb;z-index:0;
-    clip-path:polygon(0 48%,12% 48%,12% 24%,28% 24%,28% 0,70% 0,70% 22%,88% 22%,88% 48%,100% 48%,100% 78%,0 78%)}
-.cloud-left{left:-22px;top:26%}.cloud-right{right:-25px;top:34%}
-.floating-heart{position:absolute;z-index:1;color:#f36d88;-webkit-text-stroke:2px #684343;
-    text-shadow:3px 3px #684343;font-size:42px;animation:heart-float 3s ease-in-out infinite}
-.heart-one{left:9%;top:48%}.heart-two{right:12%;top:24%;animation-delay:.7s}.heart-three{right:23%;top:57%;font-size:30px;animation-delay:1.3s}
-@keyframes heart-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.title-hint{position:absolute;z-index:2;bottom:5px;left:0;right:0;margin:0!important;
-    font:8px/2 'Press Start 2P',monospace;color:#70464a;letter-spacing:1px}
-#quest-hub{background:linear-gradient(180deg,#fff0f3,#fff9ef)!important}
-.quest-panel{border:4px solid #684343!important;box-shadow:7px 7px 0 #e58da5!important;border-radius:0!important;background:#fff8e9!important}
-.quest-title{font-family:'Press Start 2P',monospace!important;line-height:2!important}
-.quest-btn,.heart-btn{border:3px solid #684343!important;border-radius:0!important;box-shadow:4px 4px 0 #e58da5!important;background:#fff8e9!important;color:#684343!important}
-.quest-btn.done{background:#f7c6d2!important;color:#8e435c!important}
-.quest-progress{border:3px solid #684343!important;border-radius:0!important;background:#f6dce2!important;height:16px!important}
-#quest-progress-fill{background:#e85f82!important}
-.wrapper{scroll-margin-top:1rem}
-.wrapper:nth-of-type(even){background:#fff0f3!important}
-header.major h3{color:#875364!important}
-#footer-wrapper{background:#77535f!important}
-@media(max-width:736px){
- #header-wrapper{padding:.7rem .5rem 0!important}
- #header{padding:.5rem!important}
- #hero.pixel-title-screen{min-height:560px;padding:1rem .7rem 7rem!important}
- .game-hud{top:.8rem;left:.6rem;right:.6rem}
- .hud-hearts,.hud-coins{padding:.35rem .45rem;font-size:8px}
- .title-copy{margin-top:3rem;padding:1.3rem .7rem}
- .title-kicker{font-size:7px}
- .title-copy h2{font-size:clamp(18px,6vw,30px)!important}
- .title-copy h3{font-size:8px!important}
- .pixel-ground{height:78px}
- .pixel-cloud{transform:scale(.75)}
- .floating-heart{font-size:30px}
- .pixel-bunny{font-size:16px;right:3%}
- .quest-panel{padding:1rem!important}
-}
-</style>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+         :root {
+            --pink: #f8dce2;
+            --pink2: #f3bdca;
+            --ink: #59444a;
+            --cream: #fff9ed;
+            --brown: #98745f;
+            --deep: #755361
+        }
+        
+        html {
+            scroll-behavior: smooth
+        }
+        
+        body {
+            background: #fff8f5;
+            color: var(--ink);
+            font-family: 'Noto Sans TC', sans-serif
+        }
+        
+        #header-wrapper {
+            background: linear-gradient(135deg, #f4cbd4, #f9e4df 58%, #fcebd9)!important;
+            position: relative;
+            overflow: hidden
+        }
+        
+        #header-wrapper:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(#fff 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            opacity: .45;
+            pointer-events: none
+        }
+        
+        #header {
+            position: relative;
+            z-index: 1
+        }
+        
+        #logo a {
+            font-family: 'Press Start 2P', monospace!important;
+            font-size: 13px!important;
+            color: #805866!important;
+            text-shadow: 2px 2px #fff
+        }
+        
+        #nav>ul>li>a {
+            font-weight: 700!important;
+            color: #694e58!important
+        }
+        
+        #nav>ul>li>a:hover {
+            color: #b05f7b!important
+        }
+        
+        #hero {
+            padding: 4.5em 0 5em!important;
+            text-align: left!important
+        }
+        
+        #hero .row {
+            align-items: center;
+            justify-content: center;
+            gap: 2em
+        }
+        
+        #hero h2,
+        #hero h3 {
+            color: #694e58!important;
+            font-weight: 900;
+            letter-spacing: .04em
+        }
+        
+        #hero p {
+            color: #6c535a!important;
+            font-size: 1.05em
+        }
+        
+        .pixel-window {
+            background: rgba(255, 250, 245, .88);
+            border: 4px solid #9a7181;
+            box-shadow: 8px 8px 0 #d99cac;
+            border-radius: 8px;
+            padding: 2em;
+            position: relative
+        }
+        
+        .pixel-window:before {
+            content: '♥ ♥ ♥  PLAYER 01';
+            display: block;
+            font: 10px 'Press Start 2P', monospace;
+            color: #bd7187;
+            margin-bottom: 1.8em;
+            letter-spacing: 1px
+        }
+        
+        .pixel-avatar {
+            width: min(100%, 310px);
+            margin: 0 auto!important;
+            image-rendering: pixelated;
+            filter: drop-shadow(7px 7px 0 rgba(145, 94, 111, .18));
+            border: 4px solid #fff7ef;
+            outline: 3px solid #a77a8a
+        }
+        
+        .pixel-tag {
+            display: inline-block;
+            background: #fff4e9;
+            border: 2px solid #b98695;
+            padding: .55em .85em;
+            margin: .25em;
+            font-size: .8em;
+            font-weight: 700;
+            color: #8d6071
+        }
+        
+        .button,
+        .actions .button {
+            background: #a87589!important;
+            color: white!important;
+            border: 0!important;
+            box-shadow: 4px 4px 0 #704f60!important;
+            border-radius: 4px!important;
+            font-weight: 700!important
+        }
+        
+        .button:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 #704f60!important
+        }
+        
+        .wrapper {
+            background: #fffaf7!important
+        }
+        
+        .wrapper:nth-of-type(even) {
+            background: #fff0f2!important
+        }
+        
+        header.major h3 {
+            font-weight: 900!important;
+            color: #805b6c!important
+        }
+        
+        .feature .material-icons {
+            color: #bb8295!important
+        }
+        
+        .pixel-section {
+            border: 2px dashed #d9a8b6;
+            padding: 1.2em;
+            border-radius: 8px;
+            background: #fffdf9
+        }
+        
+        #footer-wrapper {
+            background: #775b68!important;
+            color: #fff!important
+        }
+        
+        #footer-wrapper a {
+            color: #fff!important
+        }
+        
+        #quest-hub {
+            background: #fff1f3;
+            padding: 2.2em 0;
+            border-top: 3px dashed #e3b2bf;
+            border-bottom: 3px dashed #e3b2bf
+        }
+        
+        .quest-panel {
+            background: #fffaf3;
+            border: 3px solid #a77a8a;
+            box-shadow: 6px 6px 0 #e3b4c1;
+            padding: 1.4em;
+            border-radius: 6px
+        }
+        
+        .quest-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 12px;
+            color: #9b6478;
+            line-height: 1.8
+        }
+        
+        .quest-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .7em;
+            margin: 1em 0
+        }
+        
+        .quest-btn,
+        .heart-btn {
+            border: 2px solid #b98695;
+            background: #fff;
+            color: #805b6c;
+            padding: .7em 1em;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 #d9a8b6
+        }
+        
+        .quest-btn:hover,
+        .heart-btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 #d9a8b6
+        }
+        
+        .quest-btn.done {
+            background: #f6dce4;
+            color: #9b6478
+        }
+        
+        #heart-count {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 11px;
+            color: #b15f7b
+        }
+        
+        #game-toast {
+            min-height: 1.5em;
+            color: #a15e78;
+            font-weight: 700;
+            margin: .7em 0 0
+        }
+        
+        .quest-progress {
+            height: 12px;
+            background: #f1dce1;
+            border: 2px solid #c18a9b;
+            border-radius: 2px;
+            overflow: hidden
+        }
+        
+        #quest-progress-fill {
+            height: 100%;
+            width: 0;
+            background: #c77f99;
+            transition: width .3s
+        }
+        
+        @media(max-width:736px) {
+            #hero {
+                padding: 2.5em 1em!important
+            }
+            #hero .row {
+                gap: 1.2em
+            }
+            .pixel-window {
+                padding: 1.3em
+            }
+            #hero .col-6 {
+                width: 100%
+            }
+            .quest-list {
+                display: grid
+            }
+            .quest-btn {
+                width: 100%
+            }
+        }
+        /* Pastel pixel-game world inspired by the supplied reference; CSS artwork only */
+        
+        #header-wrapper {
+            position: relative;
+            overflow: hidden;
+            min-height: 0!important;
+            padding: 1.4rem 1rem 0!important;
+            background: linear-gradient(180deg, #f7bdcb 0%, #ffdce4 56%, #f7c8d2 100%)!important;
+        }
+        
+        #header {
+            display: block!important;
+            position: relative;
+            z-index: 5;
+            padding-bottom: 1rem!important
+        }
+        
+        #logo a {
+            font-family: 'Press Start 2P', monospace!important;
+            font-size: 12px!important;
+            color: #70464a!important
+        }
+        
+        #nav>ul>li>a {
+            font-family: 'Noto Sans TC', sans-serif!important;
+            color: #70464a!important;
+            font-weight: 900!important
+        }
+        
+        #nav>ul>li>a:hover {
+            color: #c45476!important
+        }
+        
+        #hero.pixel-title-screen {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            width: 100%!important;
+            max-width: 1000px!important;
+            min-height: 610px;
+            padding: 1.2rem 1.2rem 7.4rem!important;
+            margin: 0 auto!important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center!important;
+            background: linear-gradient(180deg, #f9c3d0 0%, #ffdfe5 70%, #f8c5d2 100%);
+            border: 4px solid #684343;
+            box-shadow: 8px 8px 0 #d98da2;
+        }
+        
+        .game-hud {
+            position: absolute;
+            top: 1.4rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            z-index: 3;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem
+        }
+        
+        .hud-hearts,
+        .hud-coins {
+            display: flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .45rem .8rem;
+            border: 3px solid #684343;
+            background: #fff8e9;
+            box-shadow: 3px 3px 0 #d98da2;
+            color: #684343;
+            font: clamp(10px, 1.5vw, 15px) 'Press Start 2P', monospace
+        }
+        
+        .hud-hearts span {
+            color: #ed6680;
+            font-size: 1.5em;
+            text-shadow: 2px 2px #684343
+        }
+        
+        .coin {
+            color: #f2ae48;
+            font-size: 1.4em;
+            text-shadow: 2px 2px #684343
+        }
+        
+        .title-copy {
+            position: relative;
+            z-index: 2;
+            width: min(100%, 650px);
+            margin: 3.5rem auto 0;
+            padding: 2rem 1.5rem;
+            background: rgba(255, 248, 235, .82);
+            border: 4px solid #684343;
+            box-shadow: 7px 7px 0 #df91a6
+        }
+        
+        .title-kicker {
+            font: 9px/2 'Press Start 2P', monospace;
+            color: #a45e70;
+            letter-spacing: 1px
+        }
+        
+        .title-copy h2 {
+            font: clamp(24px, 5vw, 44px)/1.5 'Press Start 2P', monospace!important;
+            color: #70464a!important;
+            text-shadow: 3px 3px #f5b3c3;
+            margin: .7rem 0!important
+        }
+        
+        .title-copy h3 {
+            font: clamp(10px, 1.8vw, 14px)/2 'Press Start 2P', monospace!important;
+            color: #a45e70!important
+        }
+        
+        .title-copy p {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: #70464a;
+            font-weight: 700
+        }
+        
+        .press-start-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .8rem;
+            margin-top: 1rem;
+            padding: 1rem 1.4rem;
+            background: #fff8e9;
+            border: 4px solid #684343;
+            box-shadow: 5px 5px 0 #d65f7c;
+            color: #684343!important;
+            font: clamp(11px, 2vw, 17px) 'Press Start 2P', monospace;
+            transition: transform .15s, box-shadow .15s
+        }
+        
+        .press-start-button span,
+        .press-start-button b {
+            color: #ed6680
+        }
+        
+        .press-start-button:hover {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0 #d65f7c
+        }
+        
+        .pixel-ground {
+            position: absolute;
+            z-index: 1;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 92px;
+            background: repeating-linear-gradient(90deg, #8bbd57 0 28px, #a5ce68 28px 56px);
+            border-top: 12px solid #6b9e45;
+            box-shadow: inset 0 12px 0 rgba(255, 255, 255, .18)
+        }
+        
+        .pixel-ground:after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            height: 42px;
+            background: repeating-linear-gradient(90deg, #bd825d 0 26px, #d69b70 26px 52px)
+        }
+        
+        .pixel-flower {
+            position: absolute;
+            top: -42px;
+            color: #fff8e9;
+            text-shadow: 2px 2px #e6a8b8;
+            font-size: 32px
+        }
+        
+        .flower-a {
+            left: 8%
+        }
+        
+        .flower-b {
+            left: 28%;
+            top: -32px
+        }
+        
+        .flower-c {
+            right: 17%
+        }
+        
+        .pixel-bunny {
+            position: absolute;
+            right: 7%;
+            top: -52px;
+            padding: .35rem .5rem;
+            background: #fff8e9;
+            border: 3px solid #684343;
+            color: #684343;
+            font-size: 22px;
+            box-shadow: 3px 3px 0 #d98da2
+        }
+        
+        .pixel-cloud {
+            position: absolute;
+            width: 145px;
+            height: 48px;
+            background: #fff8ed;
+            opacity: .92;
+            border-top: 8px solid #f3b2c6;
+            border-bottom: 8px solid #e7b2cb;
+            z-index: 0;
+            clip-path: polygon(0 48%, 12% 48%, 12% 24%, 28% 24%, 28% 0, 70% 0, 70% 22%, 88% 22%, 88% 48%, 100% 48%, 100% 78%, 0 78%)
+        }
+        
+        .cloud-left {
+            left: -22px;
+            top: 26%
+        }
+        
+        .cloud-right {
+            right: -25px;
+            top: 34%
+        }
+        
+        .floating-heart {
+            position: absolute;
+            z-index: 1;
+            color: #f36d88;
+            -webkit-text-stroke: 2px #684343;
+            text-shadow: 3px 3px #684343;
+            font-size: 42px;
+            animation: heart-float 3s ease-in-out infinite
+        }
+        
+        .heart-one {
+            left: 9%;
+            top: 48%
+        }
+        
+        .heart-two {
+            right: 12%;
+            top: 24%;
+            animation-delay: .7s
+        }
+        
+        .heart-three {
+            right: 23%;
+            top: 57%;
+            font-size: 30px;
+            animation-delay: 1.3s
+        }
+        
+        @keyframes heart-float {
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+            50% {
+                transform: translateY(-10px)
+            }
+        }
+        
+        .title-hint {
+            position: absolute;
+            z-index: 2;
+            bottom: 5px;
+            left: 0;
+            right: 0;
+            margin: 0!important;
+            font: 8px/2 'Press Start 2P', monospace;
+            color: #70464a;
+            letter-spacing: 1px
+        }
+        
+        #quest-hub {
+            background: linear-gradient(180deg, #fff0f3, #fff9ef)!important
+        }
+        
+        .quest-panel {
+            border: 4px solid #684343!important;
+            box-shadow: 7px 7px 0 #e58da5!important;
+            border-radius: 0!important;
+            background: #fff8e9!important
+        }
+        
+        .quest-title {
+            font-family: 'Press Start 2P', monospace!important;
+            line-height: 2!important
+        }
+        
+        .quest-btn,
+        .heart-btn {
+            border: 3px solid #684343!important;
+            border-radius: 0!important;
+            box-shadow: 4px 4px 0 #e58da5!important;
+            background: #fff8e9!important;
+            color: #684343!important
+        }
+        
+        .quest-btn.done {
+            background: #f7c6d2!important;
+            color: #8e435c!important
+        }
+        
+        .quest-progress {
+            border: 3px solid #684343!important;
+            border-radius: 0!important;
+            background: #f6dce2!important;
+            height: 16px!important
+        }
+        
+        #quest-progress-fill {
+            background: #e85f82!important
+        }
+        
+        .wrapper {
+            scroll-margin-top: 1rem
+        }
+        
+        .wrapper:nth-of-type(even) {
+            background: #fff0f3!important
+        }
+        
+        header.major h3 {
+            color: #875364!important
+        }
+        
+        #footer-wrapper {
+            background: #77535f!important
+        }
+        
+        @media(max-width:736px) {
+            #header-wrapper {
+                padding: .7rem .5rem 0!important
+            }
+            #header {
+                padding: .5rem!important
+            }
+            #hero.pixel-title-screen {
+                min-height: 560px;
+                padding: 1rem .7rem 7rem!important
+            }
+            .game-hud {
+                top: .8rem;
+                left: .6rem;
+                right: .6rem
+            }
+            .hud-hearts,
+            .hud-coins {
+                padding: .35rem .45rem;
+                font-size: 8px
+            }
+            .title-copy {
+                margin-top: 3rem;
+                padding: 1.3rem .7rem
+            }
+            .title-kicker {
+                font-size: 7px
+            }
+            .title-copy h2 {
+                font-size: clamp(18px, 6vw, 30px)!important
+            }
+            .title-copy h3 {
+                font-size: 8px!important
+            }
+            .pixel-ground {
+                height: 78px
+            }
+            .pixel-cloud {
+                transform: scale(.75)
+            }
+            .floating-heart {
+                font-size: 30px
+            }
+            .pixel-bunny {
+                font-size: 16px;
+                right: 3%
+            }
+            .quest-panel {
+                padding: 1rem!important
+            }
+        }
+    </style>
 </head>
 
 <body class="homepage is-preload">
@@ -139,10 +675,10 @@ header.major h3{color:#875364!important}
             <div id="header" class="container">
 
                 <!-- Logo -->
-                <h1 id="logo"><a href="index.html">MAY QUEST</a></h1>
+                <!-- <h1 id="logo"><a href="index.html">MAY QUEST</a></h1> -->
 
                 <!-- Nav -->
-                <nav id="nav">
+                <!-- <nav id="nav">
                     <ul>
                         <li>
                             <a href="#">資訊作品</a>
@@ -171,7 +707,7 @@ header.major h3{color:#875364!important}
                         <li class="break"><a href="right-sidebar1.html">工作經歷</a></li>
                         <li><a href="right-sidebar2.html">其他經歷</a></li>
                     </ul>
-                </nav>
+                </nav> -->
 
             </div>
 
@@ -186,18 +722,14 @@ header.major h3{color:#875364!important}
                 <div class="floating-heart heart-one" aria-hidden="true">♥</div>
                 <div class="floating-heart heart-two" aria-hidden="true">♥</div>
                 <div class="floating-heart heart-three" aria-hidden="true">♥</div>
+                <div class="floating-heart heart-four" aria-hidden="true">♥</div>
+
                 <div class="title-copy">
                     <div class="title-kicker">✦ PLAYER 01 · PORTFOLIO WORLD ✦</div>
                     <h2>MAY QUEST</h2>
                     <h3>WELCOME TO MY PIXEL WORLD</h3>
-                    <p>嗨！我是 May 黃寶瑩<br>歡迎來到我的像素冒險世界</p>
+                    <p>Hi！我是 May <br>歡迎來到我的像素冒險世界<br>按下開始一起探險囉</p>
                     <a href="#quest-hub" id="press-start" class="press-start-button"><span>▶</span> PRESS START <b>♥</b></a>
-                </div>
-                <div class="pixel-ground" aria-hidden="true">
-                    <span class="pixel-flower flower-a">✿</span>
-                    <span class="pixel-flower flower-b">✿</span>
-                    <span class="pixel-flower flower-c">✿</span>
-                    <span class="pixel-bunny">૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა</span>
                 </div>
                 <p class="title-hint">CLICK START TO EXPLORE</p>
             </section>
@@ -210,19 +742,16 @@ header.major h3{color:#875364!important}
             <div class="container">
                 <div class="quest-panel">
                     <div class="quest-title">✦ MAY QUEST : MINI ADVENTURE ✦</div>
-                    <p>選擇一個任務開始探索，或收集散落的愛心道具！</p>
+                    <p>選擇任務開始探索！ </p>
                     <div class="quest-list">
                         <button class="quest-btn" data-target="Introduction">① 認識玩家</button>
                         <button class="quest-btn" data-target="Skill">② 查看技能</button>
                         <button class="quest-btn" data-target="license">③ 解鎖證照</button>
                     </div>
-                    <div class="quest-progress" aria-label="任務完成進度"><div id="quest-progress-fill"></div></div>
-                    <p id="quest-status" aria-live="polite">QUEST：0 / 3 completed</p>
-                    <div>
-                        <span id="heart-count">♥ 0 / 3</span>
-                        <button class="heart-btn" id="collect-heart" type="button">收集愛心 ♥</button>
+                    <div class="quest-progress" aria-label="任務完成進度">
+                        <div id="quest-progress-fill"></div>
                     </div>
-                    <p id="game-toast" aria-live="polite">READY PLAYER ONE？點擊任務開始冒險！</p>
+                    <p aria-live="polite">任務完成可獲得愛心道具！</p>
                 </div>
             </div>
         </section>
@@ -231,28 +760,32 @@ header.major h3{color:#875364!important}
         <div class="wrapper" id="Introduction">
             <div class="container">
                 <header class="major">
-                    <h3>自我介紹</h3>
+                    <h3>① 認識玩家</h3>
                     <hr>
                 </header>
                 <div class="row features">
                     <section class="col-9 col-12-narrower feature" style="text-align: left;">
-                        <p>·大學畢業於資管系，高職畢業於機械製圖科。<br> ·大四上學期在「AI&Cloud 顧問服務處」實習PM工作；<br>下學期在「資安技術研發處」負責前端及介面設計，並協助完成手動測試報告。<br>
+                        <p><b>姓名：黃寶瑩</b><br> 光寶科技股份有限公司 | 軟體品質驗證⼯程師
                         </p>
-                        <p><b>[個人特質]</b><br> 擅於團隊合作中進行協調，勇於嘗試具挑戰性的事物，並樂於學習各種技能。
-                        </p>
-                        <p><b>[競爭優勢]</b><br> 1.足夠耐心與細心，可以更有效率的找到問題。
-                            <br> 2.靈活的溝通及反應力，能敘述重點及勝任協調之職責。
-                            <br> 3.良好的觀察力及正面思考，能與團隊友善的互動
+                        <p><br> ✓具備網通設備及雲端基礎設施產品測試背景
+                            <br> ✓熟悉測試計畫制定、Test Case設計及功能與通訊驗證
+                            <br> ✓具備異常分析、缺陷追蹤、回歸測試及跨部⾨協作經驗
                             <br>
                         </p>
-                        <ul class="actions major" style="padding-top: 2em;">
-                            <li>
-                                <a href="https://cdn.statically.io/gh/MayBao-Huang/assets/main/pdf/resume_20220805.pdf" class="button">閱讀履歷</a>
+                    </section>
+                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
+                        <p id="game-toast" aria-live="polite">READY PLAYER ONE？點擊任務開始冒險！</p>
+                        <header id="quest-status" aria-live="polite">QUEST：0 / 3 completed </header>
+                        <div>
+                            <button class="heart-btn" id="collect-heart" type="button">收集愛心 ♥</button>
+                        </div>
+                        <span id="heart-count">♥ 0 / 3</span>
+                    </section>
+                    <section class="col-12 col-12-narrower feature" style="text-align: right;">
+                        <ul class="actions major " style="padding-top: 2em; ">
+                            <li><a href="#license" class="button">選擇任務</a>
                             </li>
                         </ul>
-                    </section>
-                    <section class="col-3 col-12-narrower feature">
-                        <img class="image featured first" src="https://cdn.statically.io/gh/MayBao-Huang/assets/main/image/introduction.jpg" alt="" style="border-radius: 5px;" />
                     </section>
                 </div>
             </div>
@@ -262,7 +795,7 @@ header.major h3{color:#875364!important}
         <div class=" wrapper " id="Skill">
             <section class="container ">
                 <header class="major ">
-                    <h3>技能</h3>
+                    <h3>② 查看技能</h3>
                     <hr>
                 </header>
                 <div class="row features ">
@@ -297,10 +830,17 @@ header.major h3{color:#875364!important}
                         <h3>介面設計軟體</h3><br>
                         <p>➤ Adobe XD <br> ➤ Figma</p>
                     </section>
+                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
+                        <p id="game-toast" aria-live="polite">READY PLAYER ONE？點擊任務開始冒險！</p>
+                        <header id="quest-status" aria-live="polite">QUEST：0 / 3 completed </header>
+                        <div>
+                            <button class="heart-btn" id="collect-heart" type="button">收集愛心 ♥</button>
+                        </div>
+                        <span id="heart-count">♥ 0 / 3</span>
+                    </section>
                 </div>
                 <ul class="actions major " style="padding-top: 2em; ">
-                    <li><a href="#license" class="button">證照
-                        <span class="material-icons"> keyboard_double_arrow_down</span>
+                    <li><a href="#license" class="button">選擇任務
                     </a></li>
                 </ul>
             </section>
@@ -322,10 +862,17 @@ header.major h3{color:#875364!important}
 
                         <p> ⚫ 107/6/6 Spreadsheets 2012Essentials (Using Word)<br> ⚫ 107/5/28 Spreadsheets 2012Essentials (Using Power Point)<br> ⚫ 106/08/12 丙級電腦輔助機械設計製圖<br> ⚫ 105/01/29 Spreadsheets 2012Essentials (Using Excel)</p>
                     </section>
-
+                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
+                        <p id="game-toast" aria-live="polite">READY PLAYER ONE？點擊任務開始冒險！</p>
+                        <header id="quest-status" aria-live="polite">QUEST：0 / 3 completed </header>
+                        <div>
+                            <button class="heart-btn" id="collect-heart" type="button">收集愛心 ♥</button>
+                        </div>
+                        <span id="heart-count">♥ 0 / 3</span>
+                    </section>
                 </div>
                 <ul class="actions major " style="padding-top: 2em; ">
-                    <li><a href="right-sidebar2.html " class="button ">其他經歷</a></li>
+                    <li><a href="right-sidebar2.html " class="button ">選擇任務</a></li>
                 </ul>
             </section>
         </div>
@@ -347,8 +894,8 @@ header.major h3{color:#875364!important}
                         </span>
                     </a>
                 </ul>
-		<ul class="divided icons col-6 col-12-mobile">
-			更新日期：2024/4/3
+                <ul class="divided icons col-6 col-12-mobile">
+                    更新日期：2024/4/3
                 </ul>
             </header>
             <!-- <div id="copyright" class="container">
@@ -371,46 +918,49 @@ header.major h3{color:#875364!important}
 
 
     <script>
-    (function(){
-        const completed = new Set();
-        let hearts = 0;
-        const status = document.getElementById('quest-status');
-        const fill = document.getElementById('quest-progress-fill');
-        const toast = document.getElementById('game-toast');
-        const heartCount = document.getElementById('heart-count');
-        function updateProgress(){
-            status.textContent = 'QUEST：' + completed.size + ' / 3 completed';
-            fill.style.width = (completed.size / 3 * 100) + '%';
-            document.querySelectorAll('.quest-btn').forEach(btn => {
-                const done = completed.has(btn.dataset.target);
-                btn.classList.toggle('done', done);
-                btn.textContent = (done ? '✓ ' : '') + btn.textContent.replace(/^✓ /,'');
-            });
-            if(completed.size === 3) toast.textContent = '🏆 QUEST CLEAR！你已探索完所有主線任務！';
-        }
-        document.getElementById('press-start').addEventListener('click', function(){
-            toast.textContent = '🎮 GAME START！選擇任務，開始探索 May 的作品集！';
-        });
-        document.querySelectorAll('.quest-btn').forEach(btn => {
-            btn.addEventListener('click', function(){
-                const target = this.dataset.target;
-                completed.add(target);
-                updateProgress();
-                document.getElementById(target).scrollIntoView({behavior:'smooth'});
-                if(completed.size < 3) toast.textContent = '✨ 任務完成！下一個探索目標等你解鎖。';
-            });
-        });
-        document.getElementById('collect-heart').addEventListener('click', function(){
-            if(hearts < 3){
-                hearts++;
-                heartCount.textContent = '♥ ' + hearts + ' / 3';
-                toast.textContent = hearts === 3 ? '💖 HEART MASTER！愛心道具全部收集完成！' : '💗 收集成功！再找到 ' + (3-hearts) + ' 顆愛心！';
-            }else{
-                toast.textContent = '💖 已經收集全部愛心，謝謝你來玩！';
+        (function() {
+            const completed = new Set();
+            let hearts = 0;
+            const status = document.getElementById('quest-status');
+            const fill = document.getElementById('quest-progress-fill');
+            const toast = document.getElementById('game-toast');
+            const heartCount = document.getElementById('heart-count');
+
+            function updateProgress() {
+                status.textContent = 'QUEST：' + completed.size + ' / 3 completed';
+                fill.style.width = (completed.size / 3 * 100) + '%';
+                document.querySelectorAll('.quest-btn').forEach(btn => {
+                    const done = completed.has(btn.dataset.target);
+                    btn.classList.toggle('done', done);
+                    btn.textContent = (done ? '✓ ' : '') + btn.textContent.replace(/^✓ /, '');
+                });
+                if (completed.size === 3) toast.textContent = '🏆 QUEST CLEAR！你已探索完所有主線任務！';
             }
-        });
-    })();
+            document.getElementById('press-start').addEventListener('click', function() {
+                toast.textContent = '🎮 GAME START！選擇任務，開始探索 May 的作品集！';
+            });
+            document.querySelectorAll('.quest-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const target = this.dataset.target;
+                    completed.add(target);
+                    updateProgress();
+                    document.getElementById(target).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    if (completed.size < 3) toast.textContent = '✨ 任務完成！收下愛心！下一個探索目標等你解鎖';
+                });
+            });
+            document.getElementById('collect-heart').addEventListener('click', function() {
+                if (hearts < 3) {
+                    hearts++;
+                    heartCount.textContent = '♥ ' + hearts + ' / 3';
+                    toast.textContent = hearts === 3 ? '💖 HEART MASTER！愛心道具全部收集完成！' : '💗 收集成功！選擇其他任務，再找到 ' + (3 - hearts) + ' 顆愛心！';
+                } else {
+                    toast.textContent = '💖 已經收集全部愛心，謝謝你來玩！';
+                }
+            });
+        })();
     </script>
-\n</body>
+    \n</body>
 
 </html>

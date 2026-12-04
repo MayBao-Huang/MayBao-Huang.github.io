@@ -313,7 +313,9 @@ br.clear {
 
 /* Sections/Article */
 
-section,
+
+/* section, */
+
 article {
     margin-bottom: 3em;
 }
@@ -2286,7 +2288,7 @@ button:hover,
     }
     /* Wrappers */
     .wrapper {
-        padding: 4em 2em 4em 2em;
+        padding: 1em 3em 1em 3em;
     }
     #header-wrapper {
         padding: 5em 0 1em 0;
