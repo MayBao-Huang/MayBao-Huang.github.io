@@ -676,6 +676,16 @@
                 padding: 1rem!important
             }
         }
+
+        .player-card,.timeline-card,.education-card,.language-card,.story-content,.skill-card{background:#fffaf4;border:3px solid #684343;box-shadow:5px 5px 0 #e5a0b1;padding:1.25rem;color:#684343}
+        .player-card{display:grid;grid-template-columns:120px 1fr;gap:1.2rem;max-width:850px;margin:0 auto}.player-card-top{grid-column:1/-1;display:flex;justify-content:space-between;font:10px 'Press Start 2P',monospace;color:#a45e70}.player-avatar-mark{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#f8dce2;border:3px dashed #b98695;font:28px 'Press Start 2P',monospace;color:#805b6c}.player-info h3{margin:0;color:#805b6c}.player-role{font-size:.85em;color:#9b6478}.player-stat{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dashed #dfb6c0}.player-stat span{font-weight:700}.player-stat strong{text-align:right}.player-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}.player-tags span{background:#f8dce2;padding:.35rem .6rem;font-size:.85em;font-weight:700}
+        .career-summary{max-width:800px;margin:0 auto 1.5rem;text-align:center}.career-timeline{max-width:850px;margin:0 auto;border-left:4px solid #d99cac;padding-left:1.5rem}.timeline-item{position:relative;margin:0 0 1.5rem}.timeline-item:before{content:"";position:absolute;left:-2.05rem;top:.25rem;width:14px;height:14px;border:3px solid #684343;background:#f4b8c7;border-radius:50%}.timeline-date{font:10px 'Press Start 2P',monospace;color:#a45e70;margin-bottom:.7rem;line-height:1.8}.timeline-card h3{font-size:1.1rem;color:#805b6c;margin:0}.timeline-card h4{font-size:.95rem;color:#a45e70;margin:.3rem 0 .8rem}.timeline-card p{margin:0;line-height:1.9}
+        .education-grid,.language-grid,.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.education-card{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:230px}.education-card.primary-education{background:#fff0f3;border-color:#b96f86}.education-label{font:8px 'Press Start 2P',monospace;color:#a45e70;line-height:2}.education-icon{font-size:2rem;margin:.4rem}.education-card h3{font-size:1.05rem;color:#805b6c;margin:.4rem 0}.education-card p{margin:0 0 .7rem}.education-card strong{background:#f8dce2;padding:.3rem .7rem}.education-card small{margin-top:.7rem}
+        .language-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.language-card{text-align:center;min-height:220px}.language-symbol{display:flex;align-items:center;justify-content:center;width:55px;height:55px;margin:0 auto .7rem;background:#f8dce2;border:2px solid #b98695;font-weight:900;font-size:1.25rem}.language-card h3{color:#805b6c;margin:.3rem}.language-card strong{display:block;color:#a45e70}.language-card p{font-size:.85rem;margin:.4rem 0}.language-score{display:inline-block;background:#f8dce2;padding:.3rem .7rem}.language-card small{display:block;font-size:.7rem;margin-top:.5rem}
+        .story-intro{max-width:760px;margin:0 auto 1.2rem;text-align:center;background:#fff0f3;border:3px solid #684343;padding:1.3rem;box-shadow:5px 5px 0 #e5a0b1}.story-kicker{font:9px 'Press Start 2P',monospace;color:#a45e70;line-height:2}.story-intro h3{color:#805b6c;margin:.4rem}.story-intro p{margin:0}.story-content{max-width:800px;margin:0 auto;padding:1.5rem 1.8rem}.story-content section+section{border-top:2px dashed #dfb6c0;margin-top:1.5rem;padding-top:1.2rem}.story-content h3{color:#805b6c;font-size:1.2rem}.story-content h4{color:#a45e70;font-size:1rem;margin:1.2rem 0 .4rem}.story-content p{line-height:1.9;margin:.5rem 0 1rem}
+        .skill-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.skill-card{text-align:center;min-height:190px}.skill-card .material-icons{font-size:2rem;color:#b96f86}.skill-card h3{font-size:1.05rem;color:#805b6c;margin:.5rem 0}.skill-card p{line-height:1.9;margin:0;font-size:.9rem}.task-actions{margin-top:1.5rem}.task-return{margin-top:1rem!important}.quest-clear-title{font:clamp(16px,3vw,24px) 'Press Start 2P',monospace;color:#a45e70;line-height:2}.quest-complete-panel,.thankyou-card{margin:1rem 0;padding:1.2rem;border:3px solid #684343;background:#fff0f3;box-shadow:5px 5px 0 #e5a0b1;text-align:center}.thankyou-card h3{color:#805b6c}.thankyou-card p{max-width:650px;margin:0 auto 1rem;line-height:1.9}[hidden]{display:none!important}
+        @media(max-width:736px){.player-card{grid-template-columns:1fr}.player-avatar-mark{max-width:100px;margin:auto;width:100%}.education-grid,.language-grid,.skill-grid{grid-template-columns:1fr}.education-card{min-height:190px}.career-timeline{padding-left:1rem}.timeline-item:before{left:-1.55rem}.story-content{padding:1rem}.player-stat{align-items:flex-start;flex-direction:column;gap:.1rem}.player-stat strong{text-align:left}}
+
     </style>
 </head>
 
@@ -752,225 +762,63 @@
         <!-- Interactive Quest Hub -->
         <section id="quest-hub">
             <div class="container">
+
                 <div class="quest-panel">
                     <div class="quest-title">✦ MAY QUEST : MINI ADVENTURE ✦</div>
-                    <p>選擇任務開始探索！ </p>
-                    <div class="quest-list">
-                        <button class="quest-btn" data-target="Introduction">① 認識玩家</button>
-                        <button class="quest-btn" data-target="Career">② 探索職涯</button>
-                        <button class="quest-btn" data-target="Education">③ 學歷解鎖</button>
-                        <button class="quest-btn" data-target="Language">④ 語言技能</button>
-                        <button class="quest-btn" data-target="Story">⑤ 閱讀故事</button>
-                        <button class="quest-btn" data-target="Skill">⑥ 查看技能</button>
-                        <button class="quest-btn" data-target="license">➆ 解鎖成就</button>
+                    <p id="quest-intro">選擇任務開始探索！完成七項任務即可通關。</p>
+                    <div class="quest-list" id="quest-list">
+                        <button class="quest-btn" data-target="Introduction">① 認識玩家</button><button class="quest-btn" data-target="Career">② 探索職涯</button><button class="quest-btn" data-target="Education">③ 學歷解鎖</button><button class="quest-btn" data-target="Language">④ 語言技能</button><button class="quest-btn" data-target="Story">⑤ 閱讀故事</button><button class="quest-btn" data-target="Skill">⑥ 查看技能</button><button class="quest-btn" data-target="license">➆ 解鎖成就</button>
                     </div>
-                    <div class="quest-progress" aria-label="任務完成進度">
-                        <div id="quest-progress-fill"></div>
-                    </div>
-                    <p id="quest-status" aria-live="polite">QUEST：0 / 7 completed</p>
-                    <p id="heart-count">♥ 0 / 7</p>
-                    <p aria-live="polite">任務完成可獲得愛心道具！</p>
-                </div>
+                    <div class="quest-complete-panel" id="quest-complete-panel" hidden><p class="quest-clear-title">🏆 QUEST CLEAR!</p><p>七項任務全部完成，恭喜解鎖最終獎勵！</p><button class="quest-btn" id="quest-finished-button" type="button">任務完成</button></div>
+                    <div class="quest-progress" aria-label="任務完成進度"><div id="quest-progress-fill"></div></div>
+                    <p id="quest-status" aria-live="polite">QUEST：0 / 7 completed</p><p id="heart-count">♥ 0 / 7</p>
+                    <div id="gift-area" hidden><button class="quest-btn gift-button" id="gift-button" type="button">🎁 領取禮物</button></div>
+                    <div class="thankyou-card" id="thankyou-card" hidden><div class="quest-title">✦ SPECIAL REWARD ✦</div><h3>謝謝你，完成了這趟 MAY QUEST！</h3><p>感謝你花時間認識我的經歷、專業與成長故事。期待有機會在未來的工作中，將這些經驗轉化為可靠的品質與價值。</p><a class="button" href="#footer-wrapper">查看履歷與聯絡方式</a></div>
+                </div>                </div>
             </div>
         </section>
 
-        <!-- Features 1 -->
-        <div class="wrapper" id="Introduction">
-            <div class="container">
-                <header class="major">
-                    <h3>① 認識玩家</h3>
-                    <hr>
-                </header>
-                <div class="row features">
-                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
-                        <p><b>姓名：黃寶瑩</b><br>
-                            <br> ✓具備網通設備及雲端基礎設施產品測試背景
-                            <br> ✓熟悉測試計畫制定、Test Case設計及功能與通訊驗證
-                            <br> ✓具備異常分析、缺陷追蹤、回歸測試及跨部⾨協作經驗
-                            <br>
-                        </p>
-                    </section>
-                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
-                        <p class="game-toast" aria-live="polite">閱讀完任務後，可以收集愛心！</p>
-                        <button class="heart-btn collect-heart" data-task-id="Introduction" type="button">收集愛心 ♥</button>
-                    </section>
-                    <section class="col-12 col-12-narrower feature" style="text-align: right;">
-                        <ul class="actions major " style="padding-top: 2em; ">
-                            <li><a href="#quest-hub" class="button">選擇任務</a>
-                            </li>
-                        </ul>
-                    </section>
-                </div>
-            </div>
-        </div>
-        <!-- Features 2 -->
-        <div class="wrapper" id="Career">
-            <div class="container">
-                <header class="major">
-                    <h3>② 探索職涯</h3>
-                    <hr>
-                </header>
-                <div class="row features">
-                    <section class="col-12 col-12-narrower feature" style="text-align: left;">
-                        <p><b>光寶科技股份有限公司<br>
-                            總年資 3~4 年⼯作經歷</b>
-                            <br> 軟體品質驗證⼯程師 | 2022/10~2026/5
-                            <br>
-                            <br> • 智能⽣活應⽤部 (2022/10~2024/05)
-                            <br> 網路封包交換器 Switch 軟體⼿動測試、 撰寫測試計畫、 Bug 分析與複製問題，以及跨團隊合作，參與⾃動化 流程設計。
-                            <br>
-                            <br> • 雲端基礎設施系統與平台事業部 (2024/05~2026/05)
-                            <br>充電樁軟體⼿動測試、協助開發者除錯、驗證與分析、跨單位釐清專案問題、依⾞⽤規格⽂件撰寫測試計畫
-                        </p>
-                    </section>
-                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
-                        <p class="game-toast" aria-live="polite">閱讀完任務後，可以收集愛心！</p>
-                        <button class="heart-btn collect-heart" data-task-id="Career" type="button">收集愛心 ♥</button>
-                    </section>
-                    <section class="col-12 col-12-narrower feature" style="text-align: right;">
-                        <ul class="actions major " style="padding-top: 2em; ">
-                            <li><a href="#quest-hub" class="button">選擇任務</a>
-                            </li>
-                        </ul>
-                    </section>
-                </div>
-            </div>
-        </div>
-        <!-- Features 3 -->
-        <div class="wrapper" id="Education">
-            <div class="container">
-                <header class="major">
-                    <h3>③ 學歷解鎖</h3>
-                    <hr>
-                </header>
-                <div class="row features">
-                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
-                        <p><b>國⽴台北護理健康⼤學</b>
-                            <br> 資訊管理學系 畢業 2019/9~2022/6
-                            <br><b>私⽴輔仁⼤學</b>
-                            <br> 商業管理學位學程 肄業 2018/7~2019/6
-                            <br><b>⼤安⾼⼯</b>
-                            <br> 電腦機械製圖科 畢業 2015/1~2018/6
-                            <br>
-                        </p>
-                    </section>
-                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
-                        <p class="game-toast" aria-live="polite">閱讀完任務後，可以收集愛心！</p>
-                        <button class="heart-btn collect-heart" data-task-id="Education" type="button">收集愛心 ♥</button>
-                    </section>
-                    <section class="col-12 col-12-narrower feature" style="text-align: right;">
-                        <ul class="actions major " style="padding-top: 2em; ">
-                            <li><a href="#quest-hub" class="button">選擇任務</a>
-                            </li>
-                        </ul>
-                    </section>
-                </div>
-            </div>
-        </div>
-        <!-- Features 4 -->
-        <div class="wrapper" id="Language">
-            <div class="container">
-                <header class="major">
-                    <h3>④ 語言技能</h3>
-                    <hr>
-                </header>
-                <div class="row features">
-                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
-                        <p><b>中文、台語</b><br>母語<br>
-                            <b>英文</b><br> TOEIC ( 多益測驗 ) ETS 美國教育測驗服務社 (Educational Testing Service) | 560
-                            <br><b>韓文</b><br> TOPIK ( 韓語 ) 0170017011343 | ⼀級 2026/04 ~ 2028/05
-                        </p>
-                    </section>
-                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
-                        <p class="game-toast" aria-live="polite">閱讀完任務後，可以收集愛心！</p>
-                        <button class="heart-btn collect-heart" data-task-id="Language" type="button">收集愛心 ♥</button>
-                    </section>
-                    <section class="col-12 col-12-narrower feature" style="text-align: right;">
-                        <ul class="actions major " style="padding-top: 2em; ">
-                            <li><a href="#quest-hub" class="button">選擇任務</a>
-                            </li>
-                        </ul>
-                    </section>
-                </div>
-            </div>
-        </div>
-        <!-- Features 5 -->
-        <div class="wrapper" id="Story">
-            <div class="container">
-                <header class="major">
-                    <h3>⑤ 閱讀故事</h3>
-                    <hr>
-                </header>
-                <div class="row features">
-                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
-                        <p>自傳
-                        </p>
-                    </section>
-                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
-                        <p class="game-toast" aria-live="polite">閱讀完任務後，可以收集愛心！</p>
-                        <button class="heart-btn collect-heart" data-task-id="Story" type="button">收集愛心 ♥</button>
-                    </section>
-                    <section class="col-12 col-12-narrower feature" style="text-align: right;">
-                        <ul class="actions major " style="padding-top: 2em; ">
-                            <li><a href="#quest-hub" class="button">選擇任務</a>
-                            </li>
-                        </ul>
-                    </section>
-                </div>
-            </div>
-        </div>
-        <!-- Features 6 -->
-        <div class=" wrapper " id="Skill">
-            <section class="container ">
-                <header class="major ">
-                    <h3>⑥ 查看技能</h3>
-                    <hr>
-                </header>
-                <div class="row features ">
-                    <section class="col-3 col-12-narrower feature ">
-                        <!-- <span class="icon solid fa-rocket "></span> -->
-                        <span class="material-icons ">
-                            rocket_launch
-                            </span>
-                        <h3>程式/系統</h3><br>
-                        <p> ➤ Linux <br> ➤ Java <br> ➤ Python <br> ➤ Kotlin <br> ➤ Html、CSS</p>
-                    </section>
-                    <section class="col-3 col-12-narrower feature ">
-                        <!-- <span class="icon solid fa-signal "></span> -->
-                        <span class="material-icons ">
-                            signal_cellular_alt
-                            </span>
-                        <h3>統計分析軟體</h3><br>
-                        <p>➤ SPSS <br> ➤ SAS <br> ➤ R 語言 <br> ➤ Tableau</p>
-                    </section>
-                    <section class="col-3 col-12-narrower feature ">
-                        <span class="material-icons ">
-                            architecture
-                        </span>
-                        <h3>電繪軟體</h3><br>
-                        <p>➤ AutoCAD <br> ➤ Autodesk Inventor <br> ➤ Adobe Illustrator <br> ➤ Adobe Photoshop</p>
-                    </section>
-                    <section class="col-3 col-12-narrower feature ">
-                        <!-- <span class="icon fa-gem "></span> -->
-                        <span class="material-icons ">
-                            diamond
-                            </span>
-                        <h3>介面設計軟體</h3><br>
-                        <p>➤ Adobe XD <br> ➤ Figma</p>
-                    </section>
-                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
-                        <p class="game-toast" aria-live="polite">閱讀完任務後，可以收集愛心！</p>
 
-                    </section>
-                </div>
-                <section class="col-9 col-12-narrower feature" style="text-align: left;">
-                    <button class="heart-btn collect-heart" data-task-id="Skill" type="button">收集愛心 ♥</button>
-                </section>
-                <ul class="actions major " style="padding-top: 2em; ">
-                    <li><a href="#quest-hub" class="button">選擇任務</a></li>
-                </ul>
-            </section>
-        </div>
+        <!-- Features 1 --><div class="wrapper" id="Introduction"><div class="container"><header class="major"><h3>① 認識玩家</h3><hr></header>
+        <div class="player-card pixel-section"><div class="player-card-top"><span>PLAYER PROFILE</span><span>NO. 001</span></div><div class="player-avatar-mark">QA</div><div class="player-info"><h3>黃寶瑩</h3><p class="player-role">Software Quality Verification Engineer</p><div class="player-stat"><span>職業定位</span><strong>軟韌體品質驗證</strong></div><div class="player-stat"><span>實務經驗</span><strong>約三年</strong></div><div class="player-stat"><span>產品領域</span><strong>網通設備・雲端基礎設施・AC 充電樁</strong></div><div class="player-tags"><span>測試案例設計</span><span>功能與通訊驗證</span><span>異常分析</span><span>缺陷追蹤</span><span>回歸測試</span></div></div></div>
+        <section class="task-actions"><p class="game-toast" aria-live="polite">閱讀完任務後，可以收集愛心！</p><button class="heart-btn collect-heart" data-task-id="Introduction" type="button">收集愛心 ♥</button></section><ul class="actions major task-return"><li><a href="#quest-hub" class="button">選擇任務</a></li></ul></div></div>
+
+        <!-- Features 2 --><div class="wrapper" id="Career"><div class="container"><header class="major"><h3>② 探索職涯</h3><hr></header>
+        <p class="career-summary">在光寶科技累積約三年七個月的軟體品質驗證經驗，從網通設備測試延伸至雲端基礎設施與 AC 充電樁韌體驗證。</p><div class="career-timeline">
+        <article class="timeline-item"><div class="timeline-date">2022/10 — 2024/05</div><div class="timeline-card"><h3>光寶科技｜智能生活應用部</h3><h4>軟體品質驗證工程師・網通設備</h4><p>負責網路封包交換器（Switch）軟體測試，涵蓋 ACL、Flow Control 等功能；依產品規格規劃測試項目、撰寫測試案例、執行功能驗證，並參與自動化測試流程設計及跨團隊問題分析。</p></div></article>
+        <article class="timeline-item"><div class="timeline-date">2024/05 — 2026/05</div><div class="timeline-card"><h3>光寶科技｜雲端基礎設施系統與平台事業部</h3><h4>軟體品質驗證工程師・充電設備</h4><p>負責 AC 充電樁韌體測試，依產品需求文件、既有測試計畫及 OCPP 1.6 規範新增與擴充 Test Case，驗證使用者介面、功能、網路連線及通訊行為；使用 JIRA 追蹤缺陷，協助 RD 分析問題並執行回歸測試。</p></div></article>
+        <article class="timeline-item"><div class="timeline-date">大學期間</div><div class="timeline-card"><h3>精誠資訊股份有限公司｜實習</h3><h4>AI&Cloud 顧問服務處／資安技術研發處</h4><p>協助小型專案時程管理與會議文件整理；參與資安整合系統開發，使用 Python 進行資料連接與程式開發，搭配 HTML、CSS、JavaScript 設計前端介面，並撰寫測試報告。</p></div></article></div>
+        <section class="task-actions"><p class="game-toast" aria-live="polite">閱讀完任務後，可以收集愛心！</p><button class="heart-btn collect-heart" data-task-id="Career" type="button">收集愛心 ♥</button></section><ul class="actions major task-return"><li><a href="#quest-hub" class="button">選擇任務</a></li></ul></div></div>
+
+        <!-- Features 3 --><div class="wrapper" id="Education"><div class="container"><header class="major"><h3>③ 學歷解鎖</h3><hr></header><div class="education-grid">
+        <article class="education-card primary-education"><span class="education-label">MAIN ACHIEVEMENT</span><span class="education-icon">🎓</span><h3>國立臺北護理健康大學</h3><p>資訊管理學系</p><strong>學士學位｜畢業</strong><small>2019/09 — 2022/06</small></article>
+        <article class="education-card"><span class="education-icon">📘</span><h3>輔仁大學</h3><p>商業管理學位學程</p><strong>肄業</strong><small>2018/07 — 2019/06</small></article>
+        <article class="education-card"><span class="education-icon">🏫</span><h3>大安高工</h3><p>電腦機械製圖科</p><strong>畢業</strong><small>2015/01 — 2018/06</small></article></div>
+        <section class="task-actions"><p class="game-toast" aria-live="polite">閱讀完任務後，可以收集愛心！</p><button class="heart-btn collect-heart" data-task-id="Education" type="button">收集愛心 ♥</button></section><ul class="actions major task-return"><li><a href="#quest-hub" class="button">選擇任務</a></li></ul></div></div>
+
+        <!-- Features 4 --><div class="wrapper" id="Language"><div class="container"><header class="major"><h3>④ 語言能力</h3><hr></header><div class="language-grid">
+        <article class="language-card"><span class="language-symbol">中</span><h3>中文</h3><strong>母語程度</strong><p>Native</p></article><article class="language-card"><span class="language-symbol">台</span><h3>台語</h3><strong>母語程度</strong><p>Native</p></article>
+        <article class="language-card"><span class="language-symbol">EN</span><h3>英文</h3><strong>中級程度</strong><p>TOEIC 多益測驗</p><b class="language-score">560 分</b></article><article class="language-card"><span class="language-symbol">한</span><h3>韓文</h3><strong>初級程度</strong><p>TOPIK 韓國語能力考試</p><b class="language-score">1 級</b><small>檢定效期：2026/04 — 2028/05</small></article></div>
+        <section class="task-actions"><p class="game-toast" aria-live="polite">閱讀完任務後，可以收集愛心！</p><button class="heart-btn collect-heart" data-task-id="Language" type="button">收集愛心 ♥</button></section><ul class="actions major task-return"><li><a href="#quest-hub" class="button">選擇任務</a></li></ul></div></div>
+
+        <!-- Features 5 --><div class="wrapper" id="Story"><div class="container"><header class="major"><h3>⑤ 閱讀故事</h3><hr></header>
+        <div class="story-intro"><span class="story-kicker">PLAYER JOURNEY</span><h3>從資訊管理到軟韌體品質驗證</h3><p>每一段學習與工作經歷，都是逐步累積專業能力的過程。以下記錄我在測試驗證、系統開發與跨部門協作上的成長。</p></div>
+        <div class="story-content"><section><h3>01｜工作經歷與專業技能</h3>
+        <p>畢業於國立臺北護理健康大學資訊管理學系，具備約三年軟韌體品質驗證經驗，曾參與網通設備及雲端基礎設施相關產品測試，累積測試規劃、功能與通訊驗證、異常分析及缺陷管理等實務經驗。</p>
+        <h4>網通設備測試經驗</h4><p>曾負責網路封包交換器（Switch）測試，涵蓋 ACL、Flow Control 等核心功能，依據產品規格規劃測試項目、撰寫測試案例並執行功能驗證。在自動化測試方面，使用 Selenium IDE 錄製瀏覽器測試操作並加入條件判斷，亦具備修改既有 Bash 測試腳本，以及檢視 Python 自動化腳本、確認判斷邏輯是否符合需求的經驗，並與自動化團隊合作優化測試流程。</p>
+        <h4>充電設備與韌體測試經驗</h4><p>後調動至雲端基礎設施系統與平台事業部，主要負責 AC 充電樁韌體測試，依據產品需求文件、既有測試計畫及 OCPP 1.6 通訊規範，設計、撰寫及新增測試案例（Test Case），包含補充測試條件、擴充測試情境，以及針對功能變更新增對應案例，執行使用者介面、功能、網路連線及通訊行為等驗證，並具備修改既有 PowerShell 測試腳本的經驗。測試過程中，使用 JIRA 記錄缺陷、問題重現步驟、測試環境及相關 Log，協助 RD 進行問題分析、追蹤修正進度並執行回歸測試；同時負責相關測試文件的維護與更新，確保測試紀錄、缺陷處理及驗證結果均完整且具可追溯性，累積充電設備軟韌體驗證及跨部門問題處理經驗。</p>
+        <h4>系統開發與專案協作經驗</h4><p>大學期間曾於精誠資訊股份有限公司實習，先後於 AI&Cloud 顧問服務處及資安技術研發處工作，協助小型專案時程管理、會議文件整理；參與資安整合系統開發，使用 Python 進行資料連接與程式開發，搭配 HTML、CSS、JavaScript 進行前端介面設計，並負責測試報告撰寫，累積系統開發與專案協作經驗。</p></section>
+        <section><h3>02｜專業能力與工作理念</h3><p>我重視軟體測試的系統性、完整性與可追溯性，習慣依據產品規格、系統需求及既有測試計畫設計測試案例，確認測試項目涵蓋產品功能與需求。面對測試異常時，會主動蒐集相關資訊、重現問題並協助分析原因，同時重視缺陷追蹤、測試文件維護及跨部門溝通，期望透過完善的驗證流程確保軟體品質，並持續提升測試效率。</p></section></div>
+        <section class="task-actions"><p class="game-toast" aria-live="polite">閱讀完任務後，可以收集愛心！</p><button class="heart-btn collect-heart" data-task-id="Story" type="button">收集愛心 ♥</button></section><ul class="actions major task-return"><li><a href="#quest-hub" class="button">選擇任務</a></li></ul></div></div>
+
+        <!-- Features 6 --><div class="wrapper" id="Skill"><div class="container"><header class="major"><h3>⑥ 查看技能</h3><hr></header><div class="skill-grid">
+        <article class="skill-card"><span class="material-icons">verified_user</span><h3>軟體測試與驗證</h3><p>測試規劃與 Test Case 設計<br>功能、通訊與韌體驗證<br>異常分析、缺陷追蹤與回歸測試<br>測試文件維護</p></article>
+        <article class="skill-card"><span class="material-icons">terminal</span><h3>程式與腳本</h3><p>Linux・Java・Python<br>Kotlin・HTML・CSS<br>Bash・PowerShell<br>Selenium IDE</p></article>
+        <article class="skill-card"><span class="material-icons">analytics</span><h3>統計分析工具</h3><p>SPSS・SAS<br>R 語言・Tableau</p></article>
+        <article class="skill-card"><span class="material-icons">architecture</span><h3>繪圖與設計工具</h3><p>AutoCAD・Autodesk Inventor<br>Adobe Illustrator<br>Adobe Photoshop</p></article>
+        <article class="skill-card"><span class="material-icons">dashboard_customize</span><h3>介面設計工具</h3><p>Adobe XD・Figma</p></article>
+        <article class="skill-card"><span class="material-icons">bug_report</span><h3>協作與管理工具</h3><p>JIRA・Log 分析<br>缺陷追蹤・跨部門協作</p></article></div>
+        <section class="task-actions"><p class="game-toast" aria-live="polite">閱讀完任務後，可以收集愛心！</p><button class="heart-btn collect-heart" data-task-id="Skill" type="button">收集愛心 ♥</button></section><ul class="actions major task-return"><li><a href="#quest-hub" class="button">選擇任務</a></li></ul></div></div>
         <!-- Features 7 -->
         <div class="wrapper " id="license">
             <section class="container ">
@@ -1043,90 +891,26 @@
 
 
     <script>
-        (function() {
-            const taskIds = ['Introduction', 'Career', 'Education', 'Language', 'Story', 'Skill', 'license'];
-            const totalTasks = taskIds.length;
-            const completedTasks = new Set();
-            let activeTask = null;
-
-            const status = document.getElementById('quest-status');
-            const heartCount = document.getElementById('heart-count');
-            const progressFill = document.getElementById('quest-progress-fill');
-
-            const taskNames = {
-                Introduction: '認識玩家',
-                Career: '探索職涯',
-                Education: '學歷解鎖',
-                Language: '語言技能',
-                Story: '閱讀故事',
-                Skill: '查看技能',
-                license: '解鎖成就'
-            };
-
-            function updateProgress() {
-                const completedCount = completedTasks.size;
-                if (status) status.textContent = 'QUEST：' + completedCount + ' / ' + totalTasks + ' completed';
-                if (heartCount) heartCount.textContent = '♥ ' + completedCount + ' / ' + totalTasks;
-                if (progressFill) progressFill.style.width = (completedCount / totalTasks * 100) + '%';
-
-                document.querySelectorAll('.quest-btn').forEach(function(btn) {
-                    const taskId = btn.dataset.target;
-                    const isDone = completedTasks.has(taskId);
-                    if (!btn.dataset.originalText) btn.dataset.originalText = btn.textContent.trim();
-                    btn.classList.toggle('done', isDone);
-                    btn.textContent = isDone ? '✓ ' + btn.dataset.originalText : btn.dataset.originalText;
-                });
-
-                document.querySelectorAll('.collect-heart').forEach(function(btn) {
-                    const isDone = completedTasks.has(btn.dataset.taskId);
-                    btn.disabled = isDone;
-                    btn.textContent = isDone ? '✓ 已收集愛心' : '收集愛心 ♥';
-                });
+        (function(){
+            const taskIds=['Introduction','Career','Education','Language','Story','Skill','license'],totalTasks=taskIds.length,completedTasks=new Set();
+            let activeTask=null;
+            const status=document.getElementById('quest-status'),heartCount=document.getElementById('heart-count'),progressFill=document.getElementById('quest-progress-fill');
+            const questList=document.getElementById('quest-list'),completePanel=document.getElementById('quest-complete-panel'),finishedButton=document.getElementById('quest-finished-button'),giftArea=document.getElementById('gift-area'),giftButton=document.getElementById('gift-button'),thankyouCard=document.getElementById('thankyou-card');
+            const taskNames={Introduction:'認識玩家',Career:'探索職涯',Education:'學歷解鎖',Language:'語言技能',Story:'閱讀故事',Skill:'查看技能',license:'解鎖成就'};
+            function updateProgress(){
+                const count=completedTasks.size;
+                if(status)status.textContent='QUEST：'+count+' / '+totalTasks+' completed';
+                if(heartCount)heartCount.textContent='♥ '+count+' / '+totalTasks;
+                if(progressFill)progressFill.style.width=(count/totalTasks*100)+'%';
+                document.querySelectorAll('.quest-btn[data-target]').forEach(btn=>{const id=btn.dataset.target,done=completedTasks.has(id);if(!btn.dataset.originalText)btn.dataset.originalText=btn.textContent.trim();btn.classList.toggle('done',done);btn.textContent=done?'✓ '+btn.dataset.originalText:btn.dataset.originalText;});
+                document.querySelectorAll('.collect-heart').forEach(btn=>{const done=completedTasks.has(btn.dataset.taskId);btn.disabled=done;btn.textContent=done?'✓ 已收集愛心':'收集愛心 ♥';});
+                if(count===totalTasks){if(questList)questList.hidden=true;if(completePanel)completePanel.hidden=false;const intro=document.getElementById('quest-intro');if(intro)intro.textContent='所有任務已完成！你已收集全部七顆愛心。';}
             }
-
-            function showTaskMessage(taskId, message) {
-                const section = document.getElementById(taskId);
-                const toast = section && section.querySelector('.game-toast');
-                if (toast) toast.textContent = message;
-            }
-
-            document.querySelectorAll('.quest-btn').forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                    const target = this.dataset.target;
-                    if (!taskIds.includes(target)) return;
-                    const section = document.getElementById(target);
-                    if (!section) return;
-                    activeTask = target;
-                    showTaskMessage(target, completedTasks.has(target) ?
-                        '💖 這個任務已完成！你可以繼續探索其他任務。' :
-                        '🎮 正在探索：' + taskNames[target] + '！閱讀完成後即可收集愛心。');
-                    section.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                });
-            });
-
-            document.querySelectorAll('.collect-heart').forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                    const taskId = this.dataset.taskId;
-                    if (!taskIds.includes(taskId)) return;
-                    if (activeTask !== taskId) {
-                        showTaskMessage(taskId, '請先從任務選單選擇這個任務！');
-                        return;
-                    }
-                    if (completedTasks.has(taskId)) {
-                        showTaskMessage(taskId, '💖 這個任務的愛心已經收集過囉！');
-                        return;
-                    }
-                    completedTasks.add(taskId);
-                    updateProgress();
-                    showTaskMessage(taskId, completedTasks.size === totalTasks ?
-                        '🏆 QUEST CLEAR！恭喜你完成所有七個任務！' :
-                        '💗 任務完成！已收集 ' + completedTasks.size + ' 顆愛心，繼續探索吧！');
-                });
-            });
-
+            function showTaskMessage(id,message){const section=document.getElementById(id),toast=section&&section.querySelector('.game-toast');if(toast)toast.textContent=message;}
+            document.querySelectorAll('.quest-btn[data-target]').forEach(btn=>btn.addEventListener('click',function(){const id=this.dataset.target,section=document.getElementById(id);if(!taskIds.includes(id)||!section)return;activeTask=id;showTaskMessage(id,completedTasks.has(id)?'💖 這個任務已完成！你可以繼續探索其他任務。':'🎮 正在探索：'+taskNames[id]+'！閱讀完成後即可收集愛心。');section.scrollIntoView({behavior:'smooth',block:'start'});}));
+            document.querySelectorAll('.collect-heart').forEach(btn=>btn.addEventListener('click',function(){const id=this.dataset.taskId;if(!taskIds.includes(id))return;if(activeTask!==id){showTaskMessage(id,'請先從任務選單選擇這個任務！');return;}if(completedTasks.has(id)){showTaskMessage(id,'💖 這個任務的愛心已經收集過囉！');return;}completedTasks.add(id);updateProgress();showTaskMessage(id,completedTasks.size===totalTasks?'🏆 QUEST CLEAR！恭喜你完成所有七個任務！':'💗 任務完成！已收集 '+completedTasks.size+' 顆愛心，繼續探索吧！');}));
+            if(finishedButton)finishedButton.addEventListener('click',function(){if(completedTasks.size!==totalTasks)return;if(giftArea)giftArea.hidden=false;document.getElementById('quest-hub').scrollIntoView({behavior:'smooth',block:'start'});});
+            if(giftButton)giftButton.addEventListener('click',function(){if(completedTasks.size!==totalTasks)return;if(thankyouCard)thankyouCard.hidden=false;giftButton.hidden=true;thankyouCard.scrollIntoView({behavior:'smooth',block:'center'});});
             updateProgress();
         })();
     </script>
