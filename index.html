@@ -769,10 +769,10 @@
                     <div class="quest-list" id="quest-list">
                         <button class="quest-btn" data-target="Introduction">① 認識玩家</button><button class="quest-btn" data-target="Career">② 探索職涯</button><button class="quest-btn" data-target="Education">③ 學歷解鎖</button><button class="quest-btn" data-target="Language">④ 語言技能</button><button class="quest-btn" data-target="Story">⑤ 閱讀故事</button><button class="quest-btn" data-target="Skill">⑥ 查看技能</button><button class="quest-btn" data-target="license">➆ 解鎖成就</button>
                     </div>
-                    <div class="quest-complete-panel" id="quest-complete-panel" hidden><p class="quest-clear-title">🏆 QUEST CLEAR!</p><p>七項任務全部完成，恭喜解鎖最終獎勵！</p><button class="quest-btn" id="quest-finished-button" type="button">任務完成</button></div>
+                    <div id="quest-finished-area" hidden><button class="quest-btn" id="quest-finished-button" type="button">任務完成</button></div>
+                    <div class="quest-complete-panel" id="quest-complete-panel" hidden><p class="quest-clear-title">🏆 QUEST CLEAR!</p><p>七項任務全部完成，恭喜解鎖最終獎勵！</p><button class="quest-btn gift-button" id="gift-button" type="button">🎁 領取禮物</button></div>
                     <div class="quest-progress" aria-label="任務完成進度"><div id="quest-progress-fill"></div></div>
                     <p id="quest-status" aria-live="polite">QUEST：0 / 7 completed</p><p id="heart-count">♥ 0 / 7</p>
-                    <div id="gift-area" hidden><button class="quest-btn gift-button" id="gift-button" type="button">🎁 領取禮物</button></div>
                     <div class="thankyou-card" id="thankyou-card" hidden><div class="quest-title">✦ SPECIAL REWARD ✦</div><h3>謝謝你，完成了這趟 MAY QUEST！</h3><p>感謝你花時間認識我的經歷、專業與成長故事。期待有機會在未來的工作中，將這些經驗轉化為可靠的品質與價值。</p><a class="button" href="#footer-wrapper">查看履歷與聯絡方式</a></div>
                 </div>                </div>
             </div>
@@ -895,7 +895,7 @@
             const taskIds=['Introduction','Career','Education','Language','Story','Skill','license'],totalTasks=taskIds.length,completedTasks=new Set();
             let activeTask=null;
             const status=document.getElementById('quest-status'),heartCount=document.getElementById('heart-count'),progressFill=document.getElementById('quest-progress-fill');
-            const questList=document.getElementById('quest-list'),completePanel=document.getElementById('quest-complete-panel'),finishedButton=document.getElementById('quest-finished-button'),giftArea=document.getElementById('gift-area'),giftButton=document.getElementById('gift-button'),thankyouCard=document.getElementById('thankyou-card');
+            const questList=document.getElementById('quest-list'),finishedArea=document.getElementById('quest-finished-area'),completePanel=document.getElementById('quest-complete-panel'),finishedButton=document.getElementById('quest-finished-button'),giftButton=document.getElementById('gift-button'),thankyouCard=document.getElementById('thankyou-card');
             const taskNames={Introduction:'認識玩家',Career:'探索職涯',Education:'學歷解鎖',Language:'語言技能',Story:'閱讀故事',Skill:'查看技能',license:'解鎖成就'};
             function updateProgress(){
                 const count=completedTasks.size;
@@ -904,12 +904,12 @@
                 if(progressFill)progressFill.style.width=(count/totalTasks*100)+'%';
                 document.querySelectorAll('.quest-btn[data-target]').forEach(btn=>{const id=btn.dataset.target,done=completedTasks.has(id);if(!btn.dataset.originalText)btn.dataset.originalText=btn.textContent.trim();btn.classList.toggle('done',done);btn.textContent=done?'✓ '+btn.dataset.originalText:btn.dataset.originalText;});
                 document.querySelectorAll('.collect-heart').forEach(btn=>{const done=completedTasks.has(btn.dataset.taskId);btn.disabled=done;btn.textContent=done?'✓ 已收集愛心':'收集愛心 ♥';});
-                if(count===totalTasks){if(questList)questList.hidden=true;if(completePanel)completePanel.hidden=false;const intro=document.getElementById('quest-intro');if(intro)intro.textContent='所有任務已完成！你已收集全部七顆愛心。';}
+                if(count===totalTasks){if(questList)questList.hidden=true;if(finishedArea)finishedArea.hidden=false;if(completePanel)completePanel.hidden=false;const intro=document.getElementById('quest-intro');if(intro)intro.textContent='所有任務已完成！你已收集全部七顆愛心。';}
             }
             function showTaskMessage(id,message){const section=document.getElementById(id),toast=section&&section.querySelector('.game-toast');if(toast)toast.textContent=message;}
             document.querySelectorAll('.quest-btn[data-target]').forEach(btn=>btn.addEventListener('click',function(){const id=this.dataset.target,section=document.getElementById(id);if(!taskIds.includes(id)||!section)return;activeTask=id;showTaskMessage(id,completedTasks.has(id)?'💖 這個任務已完成！你可以繼續探索其他任務。':'🎮 正在探索：'+taskNames[id]+'！閱讀完成後即可收集愛心。');section.scrollIntoView({behavior:'smooth',block:'start'});}));
             document.querySelectorAll('.collect-heart').forEach(btn=>btn.addEventListener('click',function(){const id=this.dataset.taskId;if(!taskIds.includes(id))return;if(activeTask!==id){showTaskMessage(id,'請先從任務選單選擇這個任務！');return;}if(completedTasks.has(id)){showTaskMessage(id,'💖 這個任務的愛心已經收集過囉！');return;}completedTasks.add(id);updateProgress();showTaskMessage(id,completedTasks.size===totalTasks?'🏆 QUEST CLEAR！恭喜你完成所有七個任務！':'💗 任務完成！已收集 '+completedTasks.size+' 顆愛心，繼續探索吧！');}));
-            if(finishedButton)finishedButton.addEventListener('click',function(){if(completedTasks.size!==totalTasks)return;if(giftArea)giftArea.hidden=false;document.getElementById('quest-hub').scrollIntoView({behavior:'smooth',block:'start'});});
+            if(finishedButton)finishedButton.addEventListener('click',function(){if(completedTasks.size!==totalTasks)return;const panel=document.getElementById('quest-complete-panel');if(panel)panel.scrollIntoView({behavior:'smooth',block:'center'});});
             if(giftButton)giftButton.addEventListener('click',function(){if(completedTasks.size!==totalTasks)return;if(thankyouCard)thankyouCard.hidden=false;giftButton.hidden=true;thankyouCard.scrollIntoView({behavior:'smooth',block:'center'});});
             updateProgress();
         })();
