@@ -745,8 +745,12 @@
                     <p>選擇任務開始探索！ </p>
                     <div class="quest-list">
                         <button class="quest-btn" data-target="Introduction">① 認識玩家</button>
-                        <button class="quest-btn" data-target="Skill">② 查看技能</button>
-                        <button class="quest-btn" data-target="license">③ 解鎖證照</button>
+                        <button class="quest-btn" data-target="Career">② 探索職涯</button>
+                        <button class="quest-btn" data-target="Education">③ 學歷解鎖</button>
+                        <button class="quest-btn" data-target="Language">④ 語言技能</button>
+                        <button class="quest-btn" data-target="Story">⑤ 閱讀故事</button>
+                        <button class="quest-btn" data-target="Skill">⑥ 查看技能</button>
+                        <button class="quest-btn" data-target="license">➆ 解鎖成就</button>
                     </div>
                     <div class="quest-progress" aria-label="任務完成進度">
                         <div id="quest-progress-fill"></div>
@@ -765,9 +769,78 @@
                 </header>
                 <div class="row features">
                     <section class="col-9 col-12-narrower feature" style="text-align: left;">
-                        <p><b>姓名：黃寶瑩</b><br> 光寶科技股份有限公司 | 軟體品質驗證⼯程師
+                        <p><b>姓名：黃寶瑩</b><br>
+                            <br> ✓具備網通設備及雲端基礎設施產品測試背景
+                            <br> ✓熟悉測試計畫制定、Test Case設計及功能與通訊驗證
+                            <br> ✓具備異常分析、缺陷追蹤、回歸測試及跨部⾨協作經驗
+                            <br>
                         </p>
-                        <p><br> ✓具備網通設備及雲端基礎設施產品測試背景
+                    </section>
+                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
+                        <p id="game-toast" aria-live="polite">READY PLAYER ONE？點擊任務開始冒險！</p>
+                        <header id="quest-status" aria-live="polite">QUEST：0 / 7 completed </header>
+                        <div>
+                            <button class="heart-btn" id="collect-heart" type="button">收集愛心 ♥</button>
+                        </div>
+                        <span id="heart-count">♥ 0 / 7</span>
+                    </section>
+                    <section class="col-12 col-12-narrower feature" style="text-align: right;">
+                        <ul class="actions major " style="padding-top: 2em; ">
+                            <li><a href="#license" class="button">選擇任務</a>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </div>
+        <!-- Features 2 -->
+        <div class="wrapper" id="Career">
+            <div class="container">
+                <header class="major">
+                    <h3>② 探索職涯</h3>
+                    <hr>
+                </header>
+                <div class="row features">
+                    <section class="col-12 col-12-narrower feature" style="text-align: left;">
+                        <p><b>光寶科技股份有限公司<br>
+                            總年資 3~4 年⼯作經歷</b>
+                            <br> 軟體品質驗證⼯程師 | 2022/10~2026/5
+                            <br>
+                            <br> • 智能⽣活應⽤部 (2022/10~2024/05)
+                            <br> 網路封包交換器 Switch 軟體⼿動測試、 撰寫測試計畫、 Bug 分析與複製問題，以及跨團隊合作，參與⾃動化 流程設計。
+                            <br>
+                            <br> • 雲端基礎設施系統與平台事業部 (2024/05~2026/05)
+                            <br>充電樁軟體⼿動測試、協助開發者除錯、驗證與分析、跨單位釐清專案問題、依⾞⽤規格⽂件撰寫測試計畫
+                        </p>
+                    </section>
+                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
+                        <p id="game-toast" aria-live="polite">READY PLAYER ONE？點擊任務開始冒險！</p>
+                        <header id="quest-status" aria-live="polite">QUEST：0 / 3 completed </header>
+                        <div>
+                            <button class="heart-btn" id="collect-heart" type="button">收集愛心 ♥</button>
+                        </div>
+                        <span id="heart-count">♥ 0 / 3</span>
+                    </section>
+                    <section class="col-12 col-12-narrower feature" style="text-align: right;">
+                        <ul class="actions major " style="padding-top: 2em; ">
+                            <li><a href="#license" class="button">選擇任務</a>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </div>
+        <!-- Features 3 -->
+        <div class="wrapper" id="Education">
+            <div class="container">
+                <header class="major">
+                    <h3>③ 學歷解鎖</h3>
+                    <hr>
+                </header>
+                <div class="row features">
+                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
+                        <p><b>姓名：黃寶瑩</b><br>
+                            <br> ✓具備網通設備及雲端基礎設施產品測試背景
                             <br> ✓熟悉測試計畫制定、Test Case設計及功能與通訊驗證
                             <br> ✓具備異常分析、缺陷追蹤、回歸測試及跨部⾨協作經驗
                             <br>
@@ -790,12 +863,77 @@
                 </div>
             </div>
         </div>
-
-        <!-- Features 2 -->
+        <!-- Features 4 -->
+        <div class="wrapper" id="Language">
+            <div class="container">
+                <header class="major">
+                    <h3>④ 語言技能</h3>
+                    <hr>
+                </header>
+                <div class="row features">
+                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
+                        <p><b>姓名：黃寶瑩</b><br>
+                            <br> ✓具備網通設備及雲端基礎設施產品測試背景
+                            <br> ✓熟悉測試計畫制定、Test Case設計及功能與通訊驗證
+                            <br> ✓具備異常分析、缺陷追蹤、回歸測試及跨部⾨協作經驗
+                            <br>
+                        </p>
+                    </section>
+                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
+                        <p id="game-toast" aria-live="polite">READY PLAYER ONE？點擊任務開始冒險！</p>
+                        <header id="quest-status" aria-live="polite">QUEST：0 / 3 completed </header>
+                        <div>
+                            <button class="heart-btn" id="collect-heart" type="button">收集愛心 ♥</button>
+                        </div>
+                        <span id="heart-count">♥ 0 / 3</span>
+                    </section>
+                    <section class="col-12 col-12-narrower feature" style="text-align: right;">
+                        <ul class="actions major " style="padding-top: 2em; ">
+                            <li><a href="#license" class="button">選擇任務</a>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </div>
+        <!-- Features 5 -->
+        <div class="wrapper" id="Story">
+            <div class="container">
+                <header class="major">
+                    <h3>⑤ 閱讀故事</h3>
+                    <hr>
+                </header>
+                <div class="row features">
+                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
+                        <p><b>姓名：黃寶瑩</b><br>
+                            <br> ✓具備網通設備及雲端基礎設施產品測試背景
+                            <br> ✓熟悉測試計畫制定、Test Case設計及功能與通訊驗證
+                            <br> ✓具備異常分析、缺陷追蹤、回歸測試及跨部⾨協作經驗
+                            <br>
+                        </p>
+                    </section>
+                    <section class="col-9 col-12-narrower feature" style="text-align: left;">
+                        <p id="game-toast" aria-live="polite">READY PLAYER ONE？點擊任務開始冒險！</p>
+                        <header id="quest-status" aria-live="polite">QUEST：0 / 3 completed </header>
+                        <div>
+                            <button class="heart-btn" id="collect-heart" type="button">收集愛心 ♥</button>
+                        </div>
+                        <span id="heart-count">♥ 0 / 3</span>
+                    </section>
+                    <section class="col-12 col-12-narrower feature" style="text-align: right;">
+                        <ul class="actions major " style="padding-top: 2em; ">
+                            <li><a href="#license" class="button">選擇任務</a>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </div>
+        <!-- Features 6 -->
         <div class=" wrapper " id="Skill">
             <section class="container ">
                 <header class="major ">
-                    <h3>② 查看技能</h3>
+                    <h3>⑥ 查看技能</h3>
                     <hr>
                 </header>
                 <div class="row features ">
@@ -845,12 +983,11 @@
                 </ul>
             </section>
         </div>
-
-        <!-- Features 3 -->
+        <!-- Features 7 -->
         <div class="wrapper " id="license">
             <section class="container ">
                 <header class="major ">
-                    <h3>證照</h3>
+                    <h3>➆ 解鎖成就</h3>
                     <hr>
                 </header>
                 <div class="row features ">
@@ -876,7 +1013,8 @@
                 </ul>
             </section>
         </div>
-        <!-- Footer -->
+
+
         <!-- Footer -->
         <div id="footer-wrapper">
             <header class="major">
@@ -927,14 +1065,14 @@
             const heartCount = document.getElementById('heart-count');
 
             function updateProgress() {
-                status.textContent = 'QUEST：' + completed.size + ' / 3 completed';
-                fill.style.width = (completed.size / 3 * 100) + '%';
+                status.textContent = 'QUEST：' + completed.size + ' / 7 completed';
+                fill.style.width = (completed.size / 7 * 100) + '%';
                 document.querySelectorAll('.quest-btn').forEach(btn => {
                     const done = completed.has(btn.dataset.target);
                     btn.classList.toggle('done', done);
                     btn.textContent = (done ? '✓ ' : '') + btn.textContent.replace(/^✓ /, '');
                 });
-                if (completed.size === 3) toast.textContent = '🏆 QUEST CLEAR！你已探索完所有主線任務！';
+                if (completed.size === 7) toast.textContent = '🏆 QUEST CLEAR！你已探索完所有主線任務！';
             }
             document.getElementById('press-start').addEventListener('click', function() {
                 toast.textContent = '🎮 GAME START！選擇任務，開始探索 May 的作品集！';
@@ -947,14 +1085,14 @@
                     document.getElementById(target).scrollIntoView({
                         behavior: 'smooth'
                     });
-                    if (completed.size < 3) toast.textContent = '✨ 任務完成！收下愛心！下一個探索目標等你解鎖';
+                    if (completed.size < 7) toast.textContent = '✨ 任務完成！收下愛心！下一個探索目標等你解鎖';
                 });
             });
             document.getElementById('collect-heart').addEventListener('click', function() {
                 if (hearts < 3) {
                     hearts++;
-                    heartCount.textContent = '♥ ' + hearts + ' / 3';
-                    toast.textContent = hearts === 3 ? '💖 HEART MASTER！愛心道具全部收集完成！' : '💗 收集成功！選擇其他任務，再找到 ' + (3 - hearts) + ' 顆愛心！';
+                    heartCount.textContent = '♥ ' + hearts + ' / 7';
+                    toast.textContent = hearts === 7 ? '💖 HEART MASTER！愛心道具全部收集完成！' : '💗 收集成功！選擇其他任務，再找到 ' + (3 - hearts) + ' 顆愛心！';
                 } else {
                     toast.textContent = '💖 已經收集全部愛心，謝謝你來玩！';
                 }
